@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile created on sign-in. Each user has isolated access to their own profile and scan records.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth user UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google profile.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address (PII, owner-only access).",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user profile was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sign-in or profile update."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "UserScan": {
+      "title": "UserScan",
+      "description": "An individual message or URL scam risk analysis saved under a user's private subcollection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique scan document identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who created the scan.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["message", "url", "pdf", "image"],
+          "description": "Whether the scan evaluated a message, URL, PDF, or image.",
+          "maxLength": 20
+        },
+        "input": {
+          "type": "string",
+          "description": "Submitted message or URL text.",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "context": {
+          "type": "string",
+          "description": "Optional message category context.",
+          "maxLength": 40
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["Safe", "Suspicious", "High Risk"],
+          "description": "Risk verdict produced by ScamShield AI.",
+          "maxLength": 20
+        },
+        "riskScore": {
+          "type": "integer",
+          "description": "Numeric risk score from 0 to 100."
+        },
+        "scamCategory": {
+          "type": "string",
+          "description": "Plain-English classification of the message or URL.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "description": "Plain-English explanation of the risk assessment.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "warningSigns": {
+          "type": "array",
+          "description": "List of detected red flags (up to 10 items)."
+        },
+        "recommendedActions": {
+          "type": "array",
+          "description": "Recommended safety steps for the user (up to 10 items)."
+        },
+        "scamShieldAdvice": {
+          "type": "string",
+          "description": "Concise final safety takeaway.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when scan was saved."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "type",
+        "input",
+        "context",
+        "verdict",
+        "riskScore",
+        "scamCategory",
+        "summary",
+        "warningSigns",
+        "recommendedActions",
+        "scamShieldAdvice",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile document; strictly accessible only by the owning authenticated user."
+    },
+    "/users/{userId}/scans/{scanId}": {
+      "schema": { "$ref": "#/entities/UserScan" },
+      "description": "Private scan history records belonging strictly to the owning user."
+    }
+  }
+}
