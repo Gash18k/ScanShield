@@ -37,6 +37,7 @@ export function LoginView({
   const [formError, setFormError] = useState<string | null>(null);
   const [isFormSubmitting, setIsFormSubmitting] = useState(false);
   const [isGoogleSubmitting, setIsGoogleSubmitting] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
 
   const isBusy = isFormSubmitting || isGoogleSubmitting;
 
@@ -115,9 +116,28 @@ export function LoginView({
   const combinedError = formError || authError;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#041111] text-slate-100">
+    <div className="relative isolate flex min-h-screen flex-col overflow-hidden bg-[#041111] text-slate-100">
+      {/* Concept-Relevant Obsidian Shield Architectural Backdrop + Contrast Scrim */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_24%_38%,#0D2B2A_0%,#041111_72%)]"
+      >
+        {!imageFailed && (
+          <img
+            src="/src/assets/images/login_shield_backdrop_1796458492294.jpg"
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            onError={() => setImageFailed(true)}
+            className="h-full w-full object-cover object-left opacity-80"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#041111]/80 via-[#041111]/60 to-[#041111]/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#041111]/70 via-transparent to-[#041111]/85" />
+      </div>
+
       {/* Clean Minimal Brand Header */}
-      <header className="border-b border-[#122D2B] bg-[#061414]/95">
+      <header className="border-b border-[#122D2B]/80 bg-[#061414]/80 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2.5 whitespace-nowrap">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#14B8A6]/40 bg-[#0D2B2A] text-[#2DD4BF]">
@@ -127,7 +147,7 @@ export function LoginView({
               ScamShield <span className="font-medium text-[#2DD4BF]">AI</span>
             </span>
           </div>
-          <span className="text-xs font-medium text-slate-400 sm:text-sm">
+          <span className="text-xs font-medium text-slate-300 sm:text-sm">
             Real-Time Threat Intelligence
           </span>
         </div>
@@ -137,14 +157,14 @@ export function LoginView({
       <main className="mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-8 sm:px-6 sm:py-12">
         <div className="grid w-full gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           {/* Left Proposition */}
-          <div className="space-y-6 lg:col-span-6">
+          <div className="space-y-6 drop-shadow-[0_2px_14px_rgba(4,17,17,0.9)] lg:col-span-6">
             <p className="text-sm font-semibold tracking-wide text-[#2DD4BF]">
               Spot it. Stop it. Before it costs anything.
             </p>
             <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[44px]">
               Think before you click. Let AI detect the danger.
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
               Sign in with your Gmail, mobile number, or Google account—or continue as a guest—to check suspicious SMS messages, WhatsApp forwards, PDF notices, screenshots, and unknown links.
             </p>
           </div>
@@ -153,7 +173,7 @@ export function LoginView({
           <div className="lg:col-span-6 lg:pl-6">
             <section
               aria-labelledby="login-card-heading"
-              className="cyber-card-glow rounded-2xl p-6 sm:p-8"
+              className="cyber-card-glow section-pop rounded-2xl p-6 sm:p-8"
             >
               <div className="space-y-1.5">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#2DD4BF]">
@@ -168,7 +188,7 @@ export function LoginView({
                 </h2>
                 <p className="text-sm leading-relaxed text-slate-300">
                   {mode === 'signin'
-                    ? 'Enter your Gmail or mobile number with password, or use Google below.'
+                    ? 'Enter your Gmail or mobile number with password.'
                     : 'Register with your Gmail or mobile number to save your scan history.'}
                 </p>
               </div>
@@ -400,7 +420,7 @@ export function LoginView({
         </div>
       </main>
 
-      <footer className="border-t border-[#122D2B] bg-[#061414] py-5">
+      <footer className="border-t border-[#122D2B]/80 bg-[#061414]/80 py-5 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <span>
             <strong className="text-slate-200">ScamShield AI</strong> · Spot it. Stop it. Before it costs anything.

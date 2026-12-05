@@ -147,7 +147,7 @@ export function PdfScannerView({
         </p>
       </div>
 
-      <section className="cyber-card rounded-2xl p-6 sm:p-8">
+      <section className="cyber-card section-pop rounded-2xl p-6 sm:p-8">
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Upload Dropzone */}
           <div className="space-y-2">

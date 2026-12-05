@@ -132,10 +132,10 @@ export function SidebarNav({
                       type="button"
                       onClick={() => handleSelect(id)}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`flex min-h-[40px] w-full items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] ${
+                      className={`nav-pop flex min-h-[40px] w-full items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] ${
                         isActive
                           ? 'cyber-nav-active text-white'
-                          : 'border border-transparent text-slate-300 hover:bg-[#0B2020] hover:text-white'
+                          : 'border border-transparent text-slate-300 hover:border-[#1E4B47] hover:bg-[#0B2020] hover:text-white'
                       }`}
                     >
                       <Icon

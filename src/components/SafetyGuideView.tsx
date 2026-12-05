@@ -66,7 +66,7 @@ export function SafetyGuideView({ onNavigate }: SafetyGuideViewProps) {
         {visibleGuides.map((guide) => (
           <article
             key={guide.id}
-            className="cyber-card flex flex-col justify-between rounded-2xl p-6"
+            className="cyber-card section-pop flex flex-col justify-between rounded-2xl p-6"
           >
             <div className="space-y-4">
               <div className="text-xs font-medium text-[#2DD4BF]">
@@ -124,7 +124,7 @@ export function SafetyGuideView({ onNavigate }: SafetyGuideViewProps) {
       </div>
 
       {/* Quick Practice Check */}
-      <section className="cyber-card-glow rounded-2xl p-6 sm:p-8">
+      <section className="cyber-card-glow section-pop rounded-2xl p-6 sm:p-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
           <div className="space-y-2 lg:col-span-7">
             <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#2DD4BF]">

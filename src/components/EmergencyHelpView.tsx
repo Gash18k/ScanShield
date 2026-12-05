@@ -27,7 +27,7 @@ export function EmergencyHelpView() {
       </div>
 
       {/* Urgent Helpline Banner */}
-      <section className="cyber-card-glow rounded-2xl p-6 sm:p-8">
+      <section className="cyber-card-glow section-pop rounded-2xl p-6 sm:p-8">
         <div className="grid gap-6 md:grid-cols-3">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#2DD4BF]">
@@ -70,7 +70,7 @@ export function EmergencyHelpView() {
 
       {/* Interactive Incident Triage */}
       <section className="grid gap-6 lg:grid-cols-12">
-        <div className="cyber-card rounded-2xl p-6 lg:col-span-5">
+        <div className="cyber-card section-pop rounded-2xl p-6 lg:col-span-5">
           <h2 className="font-display text-xl font-bold text-white">
             1. Select What Happened
           </h2>
@@ -119,7 +119,7 @@ export function EmergencyHelpView() {
           </div>
         </div>
 
-        <div className="cyber-card rounded-2xl p-6 lg:col-span-7">
+        <div className="cyber-card section-pop rounded-2xl p-6 lg:col-span-7">
           <div className="flex items-center gap-2.5 border-b border-[#122D2B] pb-4">
             <ShieldAlert className="h-5 w-5 text-[#2DD4BF]" aria-hidden="true" />
             <h2 className="font-display text-xl font-bold text-white">

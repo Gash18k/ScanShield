@@ -67,7 +67,7 @@ export function ScanHistoryView({
       </div>
 
       {/* Filter & Search Bar */}
-      <section className="cyber-card flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
+      <section className="cyber-card section-pop flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by risk verdict">
           {FILTERS.map((item) => {
             const active = filter === item;
@@ -128,7 +128,7 @@ export function ScanHistoryView({
 
       {/* History List or Empty State */}
       {filtered.length === 0 ? (
-        <section className="cyber-card rounded-2xl p-10 text-center">
+        <section className="cyber-card section-pop rounded-2xl p-10 text-center">
           <h2 className="font-display text-xl font-bold text-white">
             {history.length === 0 ? 'No saved scans yet' : 'No matching scans found'}
           </h2>
@@ -148,7 +148,7 @@ export function ScanHistoryView({
       ) : (
         <section
           aria-label="Saved scans list"
-          className="cyber-card divide-y divide-[#122D2B] rounded-2xl overflow-hidden"
+          className="cyber-card section-pop divide-y divide-[#122D2B] rounded-2xl overflow-hidden"
         >
           {filtered.map((item) => {
             const style = getVerdictStyle(item.verdict);

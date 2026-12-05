@@ -135,7 +135,7 @@ export function DashboardView({
         <button
           type="button"
           onClick={() => setTableVerdictFilter('All')}
-          className={`cyber-card flex flex-col items-center justify-between rounded-2xl p-5 text-center transition-colors hover:border-[#2DD4BF]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] ${
+          className={`cyber-card section-pop flex flex-col items-center justify-between rounded-2xl p-5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] ${
             tableVerdictFilter === 'All' ? 'ring-1 ring-[#2DD4BF]/30' : ''
           }`}
         >
@@ -158,7 +158,7 @@ export function DashboardView({
         <button
           type="button"
           onClick={() => setTableVerdictFilter('High Risk')}
-          className={`cyber-card-glow flex flex-col items-center justify-between rounded-2xl p-5 text-center transition-colors hover:border-[#2DD4BF]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] ${
+          className={`cyber-card-glow section-pop flex flex-col items-center justify-between rounded-2xl p-5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] ${
             tableVerdictFilter === 'High Risk' ? 'ring-1 ring-[#2DD4BF]' : ''
           }`}
         >
@@ -182,7 +182,7 @@ export function DashboardView({
         <button
           type="button"
           onClick={() => setTableVerdictFilter('Suspicious')}
-          className={`cyber-card flex flex-col items-center justify-between rounded-2xl p-5 text-center transition-colors hover:border-[#2DD4BF]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] ${
+          className={`cyber-card section-pop flex flex-col items-center justify-between rounded-2xl p-5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] ${
             tableVerdictFilter === 'Suspicious' ? 'ring-1 ring-[#2DD4BF]/50' : ''
           }`}
         >
@@ -206,7 +206,7 @@ export function DashboardView({
         <button
           type="button"
           onClick={() => setTableVerdictFilter('Safe')}
-          className={`cyber-card flex flex-col items-center justify-between rounded-2xl p-5 text-center transition-colors hover:border-[#2DD4BF]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] ${
+          className={`cyber-card section-pop flex flex-col items-center justify-between rounded-2xl p-5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] ${
             tableVerdictFilter === 'Safe' ? 'ring-1 ring-[#2DD4BF]/50' : ''
           }`}
         >
@@ -231,7 +231,7 @@ export function DashboardView({
       {/* Row 2: Threat Trend Chart + Severity Distribution */}
       <section className="grid gap-5 lg:grid-cols-12">
         {/* Left: Threat Trend by Severity */}
-        <div className="cyber-card flex flex-col justify-between rounded-2xl p-5 lg:col-span-7">
+        <div className="cyber-card section-pop flex flex-col justify-between rounded-2xl p-5 lg:col-span-7">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-lg font-semibold text-white">
               Threat Trend by Severity
@@ -367,7 +367,7 @@ export function DashboardView({
         </div>
 
         {/* Right: Severity Distribution */}
-        <div className="cyber-card flex flex-col justify-between rounded-2xl p-5 lg:col-span-5">
+        <div className="cyber-card section-pop flex flex-col justify-between rounded-2xl p-5 lg:col-span-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="font-display text-lg font-semibold text-white">
               Severity Distribution
@@ -470,7 +470,7 @@ export function DashboardView({
       </section>
 
       {/* Row 3: Real-Time AI Scam Analyzer */}
-      <section className="cyber-card rounded-2xl p-5 sm:p-6">
+      <section className="cyber-card section-pop rounded-2xl p-5 sm:p-6">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
@@ -549,7 +549,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onNavigate('scanner')}
-            className="cyber-card group flex items-start gap-4 rounded-2xl p-5 text-left transition-colors hover:border-[#2DD4BF]/60 hover:bg-[#0B2221] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF]"
+            className="cyber-card section-pop group flex items-start gap-4 rounded-2xl p-5 text-left hover:bg-[#0B2221] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF]"
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#14B8A6]/40 bg-[#0D2B2A] text-[#2DD4BF]">
               <MessageSquareWarning className="h-5 w-5" aria-hidden="true" />
@@ -573,7 +573,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onNavigate('link-checker')}
-            className="cyber-card group flex items-start gap-4 rounded-2xl p-5 text-left transition-colors hover:border-[#2DD4BF]/60 hover:bg-[#0B2221] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF]"
+            className="cyber-card section-pop group flex items-start gap-4 rounded-2xl p-5 text-left hover:bg-[#0B2221] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF]"
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#14B8A6]/40 bg-[#0D2B2A] text-[#2DD4BF]">
               <Link2 className="h-5 w-5" aria-hidden="true" />
@@ -597,7 +597,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onNavigate('pdf-scanner')}
-            className="cyber-card group flex items-start gap-4 rounded-2xl p-5 text-left transition-colors hover:border-[#2DD4BF]/60 hover:bg-[#0B2221] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF]"
+            className="cyber-card section-pop group flex items-start gap-4 rounded-2xl p-5 text-left hover:bg-[#0B2221] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF]"
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#14B8A6]/40 bg-[#0D2B2A] text-[#2DD4BF]">
               <FileText className="h-5 w-5" aria-hidden="true" />
@@ -621,7 +621,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onNavigate('image-scanner')}
-            className="cyber-card group flex items-start gap-4 rounded-2xl p-5 text-left transition-colors hover:border-[#2DD4BF]/60 hover:bg-[#0B2221] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF]"
+            className="cyber-card section-pop group flex items-start gap-4 rounded-2xl p-5 text-left hover:bg-[#0B2221] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF]"
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#14B8A6]/40 bg-[#0D2B2A] text-[#2DD4BF]">
               <ImageIcon className="h-5 w-5" aria-hidden="true" />
@@ -692,7 +692,7 @@ export function DashboardView({
         </div>
 
         {visibleScans.length === 0 ? (
-          <div className="cyber-card rounded-2xl px-6 py-10 text-center">
+          <div className="cyber-card section-pop rounded-2xl px-6 py-10 text-center">
             <p className="text-base font-semibold text-white">
               {recentScans.length === 0
                 ? 'Your scan log is fresh and empty'
@@ -723,7 +723,7 @@ export function DashboardView({
                 return (
                   <div
                     key={scan.id}
-                    className="grid grid-cols-12 items-center gap-3 rounded-xl border border-[#122D2B] bg-[#091A1A] px-5 py-3.5 text-sm transition-colors hover:border-[#1E4B47] hover:bg-[#0D2322]"
+                    className="section-pop grid grid-cols-12 items-center gap-3 rounded-xl border border-[#122D2B] bg-[#091A1A] px-5 py-3.5 text-sm hover:bg-[#0D2322]"
                   >
                     <div className={`col-span-2 font-semibold ${style.scoreText}`}>
                       {scan.verdict}
